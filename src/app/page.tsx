@@ -4,6 +4,7 @@ import Link from 'next/link';
 import HeroSection from '@/components/HeroSection';
 import GrupoOrganicoSection from '@/components/GrupoOrganicoSection';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import BookingButton from '@/components/BookingButton';
 import ContactForm from '@/components/ContactForm';
 import { WHATSAPP_TEMPLATES } from '@/lib/whatsapp';
 import {
@@ -218,8 +219,7 @@ export default function HomePage() {
                 </ul>
 
                 <div className="pt-4 sm:pt-6 border-t border-white/10">
-                  <WhatsAppButton
-                    message={WHATSAPP_TEMPLATES.habitacionDeluxe}
+                  <BookingButton
                     label="Reservar Deluxe · $1,392 MXN"
                     variant="primary"
                     className="w-full text-center"
@@ -287,8 +287,7 @@ export default function HomePage() {
                 </ul>
 
                 <div className="pt-4 sm:pt-6 border-t border-white/10">
-                  <WhatsAppButton
-                    message={WHATSAPP_TEMPLATES.habitacionSencilla}
+                  <BookingButton
                     label="Reservar Sencilla · $928 MXN"
                     variant="outline"
                     className="w-full text-center"

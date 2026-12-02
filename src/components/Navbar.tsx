@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
+import BookingButton from '@/components/BookingButton';
 
 const NAV_LINKS = [
   // "Inicio" removido del menú principal según la solicitud (se accede dando clic al logo)
@@ -55,11 +56,10 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-          isScrolled
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${isScrolled
             ? 'bg-[#0A0D0C]/95 backdrop-blur-md border-b border-white/10 py-3 shadow-2xl'
             : 'bg-gradient-to-b from-[#0A0D0C]/85 via-[#0A0D0C]/45 to-transparent py-4 sm:py-5'
-        }`}
+          }`}
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
           {/* Logo a la izquierda */}
@@ -88,11 +88,10 @@ export default function Navbar() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className={`relative py-1 text-xs uppercase tracking-widest font-sans transition-colors duration-200 ${
-                        isActive
+                      className={`relative py-1 text-xs uppercase tracking-widest font-sans transition-colors duration-200 ${isActive
                           ? 'text-[#F4F5F1] font-semibold'
                           : 'text-[#F4F5F1]/75 hover:text-[#E25C54]'
-                      }`}
+                        }`}
                     >
                       {link.label}
                       {isActive && (
@@ -105,19 +104,32 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          {/* Contenedor derecho fantasma para balancear el layout flex (sin botones en header) */}
-          <div className="hidden lg:block w-32 sm:w-44" aria-hidden="true" />
+          {/* Botón RESERVAR en la parte superior derecha (Desktop) */}
+          <div className="hidden lg:flex items-center justify-end w-32 sm:w-44">
+            <BookingButton
+              label="RESERVAR"
+              showIcon={false}
+              className="!px-5 !py-2.5 tracking-widest"
+            />
+          </div>
 
-          {/* Botón Móvil Hamburger */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-[#F4F5F1] hover:text-[#E25C54] transition-colors focus:outline-none z-50"
-            aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6 text-[#F4F5F1]" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* Botón RESERVAR + Menú Móvil Hamburger */}
+          <div className="flex lg:hidden items-center gap-2 z-50">
+            <BookingButton
+              label="RESERVAR"
+              showIcon={false}
+              className="!px-3 !py-1.5 !text-[10px] tracking-widest"
+            />
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 text-[#F4F5F1] hover:text-[#E25C54] transition-colors focus:outline-none"
+              aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6 text-[#F4F5F1]" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -153,11 +165,10 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`block text-lg sm:text-xl uppercase tracking-widest font-sans py-2.5 transition-all ${
-                        isActive
+                      className={`block text-lg sm:text-xl uppercase tracking-widest font-sans py-2.5 transition-all ${isActive
                           ? 'text-[#F4F5F1] font-semibold border-b border-[#981A15] inline-block shadow-glow-red'
                           : 'text-[#8E9B93] hover:text-[#F4F5F1]'
-                      }`}
+                        }`}
                     >
                       {link.label}
                     </Link>

@@ -1,9 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import type { Metadata } from 'next';
-import WhatsAppButton from '@/components/WhatsAppButton';
+import BookingButton from '@/components/BookingButton';
 import ContactForm from '@/components/ContactForm';
-import { WHATSAPP_TEMPLATES } from '@/lib/whatsapp';
 import { CheckCircle2, Bed, Sparkles } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -120,8 +119,7 @@ export default function HabitacionesPage() {
             </div>
 
             <div className="pt-4 sm:pt-6">
-              <WhatsAppButton
-                message={WHATSAPP_TEMPLATES.habitacionDeluxe}
+              <BookingButton
                 label="Reservar Deluxe · $1,392 MXN"
                 variant="primary"
                 className="w-full sm:w-auto text-xs sm:text-sm px-6 py-3.5 sm:px-8 sm:py-4"
@@ -178,8 +176,7 @@ export default function HabitacionesPage() {
             </div>
 
             <div className="pt-4 sm:pt-6">
-              <WhatsAppButton
-                message={WHATSAPP_TEMPLATES.habitacionSencilla}
+              <BookingButton
                 label="Reservar Sencilla · $928 MXN"
                 variant="outline"
                 className="w-full sm:w-auto text-xs sm:text-sm px-6 py-3.5 sm:px-8 sm:py-4"
